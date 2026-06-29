@@ -92,6 +92,43 @@ a {
 	padding: 1.5rem;
 }
 
+.table-wrap {
+	margin-top: 1rem;
+	overflow-x: auto;
+}
+
+.student-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 640px;
+	background: #ffffff;
+	border: 1px solid var(--soft);
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.student-table th,
+.student-table td {
+	padding: 0.9rem 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--soft);
+	font-size: 0.95rem;
+}
+
+.student-table thead th {
+	background: #f8fafc;
+	font-weight: 700;
+	color: var(--text);
+}
+
+.student-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.student-table tbody tr:hover {
+	background: #f9fafb;
+}
+
 .page-copy,
 .login-copy {
 	margin: 0.6rem 0 0;

@@ -36,7 +36,6 @@ function Login() {
         const submittedData = {
             email: formData.email,
             password: formData.password,
-            submittedAt: new Date().toISOString(),
         }
         console.log('Login form values:', submittedData)
 
