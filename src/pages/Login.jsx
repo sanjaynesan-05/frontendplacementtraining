@@ -9,14 +9,9 @@ const INITIAL_FORM_DATA = {
 
 function Login() {
     const [formData, setFormData] = useState(INITIAL_FORM_DATA)
+    const [error, setError] = useState('') // Added to fix the undefined error state.
 
-    const [formErrors, setFormErrors] = useState({})
-
-    const [isSubmitting, setIsSubmitting] = useState(false)
-
-    const [status, setStatus] = useState({ type: 'idle', message: '' })
-
-    const navigate = useNavigate();
+    const navigate = useNavigate()
 
     const handleChange = (event) => {
         const { name, value, type, checked } = event.target
@@ -24,35 +19,20 @@ function Login() {
             ...previous,
             [name]: type === 'checkbox' ? checked : value,
         }))
-
-        setFormErrors((previous) => ({
-            ...previous,
-            [name]: '',
-        }))
     }
 
-    const handleSubmit = async (event) => {
+    const handleSubmit = (event) => {
         event.preventDefault()
-        const submittedData = {
-            email: formData.email,
-            password: formData.password,
+
+        if (
+            formData.email === "sanjaynesan007@gmail.com" &&
+            formData.password === "sanjay@2005"
+        ) {
+            setError('') // Clear the error before navigating on success.
+            navigate("/home")
+        } else {
+            setError('Invalid Email or Password')
         }
-        console.log('Login form values:', submittedData)
-
-        setIsSubmitting(true)
-        setStatus({ type: 'idle', message: '' })
-
-        await new Promise((resolve) => setTimeout(resolve, 800))
-
-        setStatus({
-            type: 'success',
-            message: 'Form submitted. Check console for entered values.',
-        })
-        setFormErrors({})
-
-        setIsSubmitting(false)
-
-        navigate("/home");
     }
 
     return (
@@ -73,14 +53,7 @@ function Login() {
                             value={formData.email}
                             onChange={handleChange}
                             autoComplete="email"
-                            aria-invalid={Boolean(formErrors.email)}
-                            aria-describedby={formErrors.email ? 'email-error' : undefined}
                         />
-                        {formErrors.email && (
-                            <p id="email-error" className="error-text">
-                                {formErrors.email}
-                            </p>
-                        )}
                     </div>
 
                     <div className="field">
@@ -93,26 +66,16 @@ function Login() {
                             value={formData.password}
                             onChange={handleChange}
                             autoComplete="current-password"
-                            aria-invalid={Boolean(formErrors.password)}
-                            aria-describedby={formErrors.password ? 'password-error' : undefined}
                         />
-                        {formErrors.password && (
-                            <p id="password-error" className="error-text">
-                                {formErrors.password}
-                            </p>
-                        )}
                     </div>
-
-                    <button type="submit" disabled={isSubmitting}>
-                        {isSubmitting ? 'Signing in...' : 'Sign in'}
-                    </button>
+                    
+                    {error && (
+                        <p style={{ color: "red", marginTop: "10px" }}>
+                            {error}
+                        </p>
+                    )}
+                    <button type="submit">Sign in</button>
                 </form>
-
-                {status.type !== 'idle' && (
-                    <p className={`status-message ${status.type}`} role="status" aria-live="polite">
-                        {status.message}
-                    </p>
-                )}
             </section>
         </main>
     )
